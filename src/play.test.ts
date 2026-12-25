@@ -1,11 +1,12 @@
 import { existsSync, mkdtempSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   type Config,
   DEFAULT_SOUNDS,
   ensureSounds,
+  OFF_ENV,
   parsePlayArgs,
   parseVolume,
   play,
@@ -124,6 +125,9 @@ describe('scaledCopy', () => {
 });
 
 describe('play', () => {
+  beforeEach(() => vi.stubEnv(OFF_ENV, ''));
+  afterEach(() => vi.unstubAllEnvs());
+
   const sound = () => {
     const dir = mkdtempSync(join(tmpdir(), 'dc-'));
     const wav = join(dir, 'a.wav');
@@ -159,6 +163,12 @@ describe('play', () => {
     const { played } = run({ Stop: wav, volume: 50 });
     expect(played).toHaveLength(1);
     expect(played[0]).not.toBe(wav);
+  });
+
+  it('leaves the sound and the cooldown to the app that turned it off', () => {
+    const wav = sound();
+    vi.stubEnv(OFF_ENV, '1');
+    expect(run({ Stop: wav })).toEqual({ played: [], checked: 0 });
   });
 
   it('stays silent at volume 0 without touching the cooldown', () => {

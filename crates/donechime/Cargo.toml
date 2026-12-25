@@ -1,0 +1,15 @@
+[package]
+name = "donechime"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Distinct sounds for done, needs-you and failed in Claude Code. Rust port of the donechime npm package"
+license = "MIT"
+repository = "https://github.com/EvilPrime98/donechime"
+
+[dependencies]
+dirs = "6"
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Media_Audio"] }

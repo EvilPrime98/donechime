@@ -69,6 +69,8 @@ Optional. Create `~/.donechime.json`:
 - `cooldownMs` is the minimum gap between plays of the same event (default 2000).
 - `volume` is 0-100 (default 100), applied to every event. `donechime play Stop --volume 50` overrides it. The scale is linear amplitude (50 is about -6 dB), `0` is silent, and it can only make a chime quieter than its source file. Non-16-bit-PCM custom sounds play at full volume.
 
+Set the `DONECHIME_OFF` environment variable to any value to silence `donechime play`. An app that plays the chimes itself sets it for the sessions it starts, so events don't chime twice.
+
 ## Commands
 
 ```sh
@@ -77,6 +79,10 @@ donechime uninstall   # remove the hooks and sounds
 donechime play Stop   # hook entry point; also handy to test a sound
 donechime play Stop --volume 50   # play at half amplitude
 ```
+
+## Rust library
+
+Playback is also available as a Cargo package in [`crates/donechime`](crates/donechime), for apps that play the chimes in their own process. It uses the same sounds, `~/.donechime.json` and cooldown files.
 
 ## Roadmap
 

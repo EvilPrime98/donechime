@@ -141,6 +141,9 @@ export interface PlayDeps {
   output?: (wav: string) => void;
 }
 
+/** An app that plays the chimes itself sets this for the sessions it starts. */
+export const OFF_ENV = 'DONECHIME_OFF';
+
 /** Hook entry point: never throws, never prints, always succeeds. */
 export function play(
   stdin: string,
@@ -148,6 +151,7 @@ export function play(
   volumeFlag?: number,
   { config = loadConfig(), throttle = throttled, output = playBlocking }: PlayDeps = {},
 ): void {
+  if (process.env[OFF_ENV]) return;
   try {
     let event = argEvent;
     if (!event) event = (JSON.parse(stdin) as { hook_event_name?: string }).hook_event_name;
