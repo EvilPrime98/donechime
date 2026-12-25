@@ -1,5 +1,11 @@
 # donechime
 
+## 0.3.0
+
+### Minor Changes
+
+- cf73a7e: Add `DONECHIME_OFF`: when it is set, `donechime play` stays silent, for apps that play the chimes themselves.
+
 ## 0.2.0
 
 ### Minor Changes
